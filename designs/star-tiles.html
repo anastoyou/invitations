@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-design="Star tiles" data-date="2027-08-22T12:00:00+05:30" data-opening="2300">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Star tiles, a sample invitation</title>
+<meta name="description" content="A sample nikah invitation design. Tap the cover to open it.">
+<meta name="theme-color" content="#0a6f78">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500&family=Tajawal:wght@400;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { font-family: Tajawal, sans-serif; background: #eefaf6; color: #073b43; }
+  h1, h2, .names, .ar { font-family: "El Messiri", serif; font-weight: 500; }
+  .gate { background: none; color: #fff; }
+  .tiles { display: grid; }
+  .tiles svg { display: block; width: 100%; height: 100%; transition: transform 0.7s var(--d) ease-in, opacity 0.7s var(--d) ease-in; }
+  .opening .tiles svg { transform: rotate(90deg) scale(0); opacity: 0; }
+  .plate { position: absolute; inset: 0; margin: auto; width: min(76vw, 330px); height: min(76vw, 330px); display: grid; place-items: center; transition: transform 0.8s, opacity 0.6s; }
+  .plate svg { position: absolute; inset: -14%; width: 128%; height: 128%; }
+  .plate > span { position: relative; }
+  .names { display: block; font-size: 3.1rem; line-height: 1.05; }
+  .tap { display: block; margin-top: 12px; }
+  .opening .plate { transform: rotate(45deg) scale(0.5); opacity: 0; }
+
+  .hello { padding-top: 110px; }
+  .hello h1 { font-size: clamp(3.5rem, 17vw, 7rem); color: #0a6f78; margin: 18px 0; }
+  .ar { font-size: 1.9rem; }
+  .day { background: #0a6f78; color: #fff; }
+  .day h2 { font-size: clamp(2.4rem, 10vw, 3.8rem); margin-bottom: 30px; }
+  .meet { background: #f7c9b4; }
+  .meet h2 { font-size: 2.3rem; margin-bottom: 10px; }
+  .meet p { margin-bottom: 34px; }
+  .meet .go { margin-top: 16px; background: #073b43; color: #fff; }
+</style>
+<script src="base.js"></script>
+</head>
+<body>
+<button class="gate" aria-label="Faris and Hiba. Tap to open">
+  <span class="fill tiles"></span>
+  <span class="plate">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#073b43" stroke="#f7c9b4" stroke-width="1.5" d="M50 4l13.500 13.500h19v19L96 50 82.500 63.500v19h-19L50 96 36.500 82.500h-19v-19L4 50l13.500-13.500v-19h19z"/></svg>
+    <span><span class="names">Faris<br>&amp; Hiba</span><span class="tap">Tap to open</span></span>
+  </span>
+</button>
+<script>
+  // A wall of star tiles that turns away from the middle outwards
+  (() => {
+    const wall = document.querySelector(".tiles");
+    const size = Math.max(65, innerWidth / 12);
+    const cols = Math.ceil(innerWidth / size), rows = Math.ceil(innerHeight / size);
+    wall.style.gridTemplate = `repeat(${rows}, 1fr) / repeat(${cols}, 1fr)`;
+    let tiles = "";
+    for (let i = 0; i < cols * rows; i++) {
+      const x = i % cols, y = Math.floor(i / cols), odd = (x + y) % 2;
+      const far = Math.hypot(x - (cols - 1) / 2, y - (rows - 1) / 2) / Math.hypot(cols / 2, rows / 2);
+      tiles += `<svg viewBox="0 0 40 40" preserveAspectRatio="none" style="--d:${(far * 1.3).toFixed(2)}s" aria-hidden="true">
+        <path fill="${odd ? "#0a6f78" : "#0d8a8c"}" d="M0 0h40v40H0z"/>
+        <path fill="#eefaf6" d="M20 1l5.600 5.600h7.800v7.800L39 20l-5.600 5.600v7.800h-7.800L20 39l-5.600-5.600H6.600v-7.800L1 20l5.600-5.600V6.600h7.800z"/>
+        <path fill="${odd ? "#f0926c" : "#0a4f8a"}" d="M20 8l3.500 3.500h5v5L32 20l-3.500 3.500v5h-5L20 32l-3.500-3.500h-5v-5L8 20l3.500-3.500v-5h5z"/>
+        <circle cx="20" cy="20" r="4" fill="#eefaf6"/></svg>`;
+    }
+    wall.innerHTML = tiles;
+  })();
+</script>
+<main>
+  <section class="hello"><div class="in rise">
+    <p class="ar" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</p>
+    <h1>Faris &amp; Hiba</h1>
+    <p>Our families would be honoured to have you, and your prayers, at our nikah.</p>
+  </div></section>
+  <section class="day"><div class="in rise"><h2>Sunday, 22 August 2027</h2><div class="count"></div></div></section>
+  <section class="meet"><div class="in rise">
+    <h2>Nikah at 12 noon</h2>
+    <p>Lunch is served straight after, biriyani first.</p>
+    <h2>Crescent Hall, Kozhikode</h2>
+    <a class="go" href="https://www.google.com/maps/search/Kozhikode" target="_blank" rel="noopener">Get directions</a>
+  </div></section>
+</main>
+</body>
+</html>

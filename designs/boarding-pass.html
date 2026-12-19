@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-design="Boarding pass" data-date="2027-12-26T16:00:00+05:30" data-opening="1900">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boarding pass, a sample invitation</title>
+<meta name="description" content="A sample wedding invitation design. Tap the cover to open it.">
+<meta name="theme-color" content="#1769d2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { font-family: Barlow, sans-serif; background: #1458b5; color: #fff; }
+  h1, h2, b, .big { font-family: "Barlow Condensed", sans-serif; font-weight: 800; }
+  .gate { background: linear-gradient(#0f4fae, #4f9cf0 70%, #a9d4ff); }
+  .cloud { position: absolute; width: 60vmin; height: 15vmin; border-radius: 99px; background: #ffffff40; animation: drift 14s linear infinite alternate; }
+  @keyframes drift { to { transform: translateX(22vw); } }
+  .pass { position: absolute; inset: 0; margin: auto; width: min(82vw, 350px); height: min(84svh, 650px); min-height: 560px; color: #0c2a55; text-align: left; transform: rotate(-3deg); filter: drop-shadow(0 22px 24px #062a6055); }
+  .top, .stub { position: absolute; inset-inline: 0; background: #fff; transition: transform 1.1s cubic-bezier(0.6, 0, 0.7, 0.4); }
+  .top { top: 0; height: 74%; padding: 0 24px; border-radius: 20px 20px 12px 12px; overflow: hidden; }
+  .stub { bottom: 0; height: 26%; padding: 18px 24px; border-radius: 12px 12px 20px 20px; border-top: 3px dashed #9db4d6; transform-origin: 0 0; text-align: center; }
+  .strip { display: block; margin: 0 -24px 22px; padding: 13px 24px; background: #ff5a36; color: #1c0700; font-weight: 700; }
+  .big { display: block; font-size: 4.5rem; line-height: 0.88; text-transform: uppercase; }
+  .plane { display: block; width: 46px; margin: 10px 0; fill: #ff5a36; transform: rotate(180deg); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; line-height: 1.2; font-size: 1rem; }
+  .facts b { display: block; font-size: 1.5rem; }
+  .bars { display: block; height: 56%; margin-bottom: 10px; background: repeating-linear-gradient(90deg, #0c2a55 0 3px, transparent 3px 5px, #0c2a55 5px 6px, transparent 6px 10px, #0c2a55 10px 15px, transparent 15px 17px); }
+  .opening .stub { transform: rotate(24deg) translateY(90vh); }
+  .opening .top { transform: translateY(-130vh); transition-delay: 0.6s; }
+  .opening .gate { animation: gone 0.5s 1.4s both; }
+
+  .hello h1 { font-size: clamp(4rem, 20vw, 8rem); line-height: 0.86; text-transform: uppercase; margin-bottom: 22px; }
+  .board { background: #0b1526; color: #ffd23e; text-align: left; }
+  .board h2 { color: #fff; font-size: 2.5rem; margin-bottom: 18px; }
+  .board dl > div { display: flex; gap: 20px; padding: 13px 0; border-top: 1px solid #ffffff2e; font: 700 1.5rem/1.15 "Barlow Condensed", sans-serif; }
+  .board dt { flex: none; width: 5.6em; color: #fff; }
+  .board dd { margin: 0; }
+  .land { background: #fff; color: #0c2a55; }
+  .land h2 { font-size: clamp(2.6rem, 11vw, 4rem); margin-bottom: 26px; }
+  .land .go { margin-top: 30px; border-radius: 10px; background: #ff5a36; color: #1c0700; }
+</style>
+<script src="base.js"></script>
+</head>
+<body>
+<button class="gate" aria-label="Dev and Tara, a boarding pass to Goa. Tap to tear and board">
+  <span class="cloud" style="top:5%;left:-18%"></span><span class="cloud" style="top:89%;left:48%"></span>
+  <span class="pass">
+    <span class="top">
+      <span class="strip">Boarding pass for two</span>
+      <span class="big">Dev</span>
+      <svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/></svg>
+      <span class="big">Tara</span>
+      <span class="facts"><span>To<b>Goa</b></span><span>Date<b>26 Dec 2027</b></span><span>Gate<b>The beach</b></span><span>Seat<b>Front row</b></span></span>
+    </span>
+    <span class="stub"><span class="bars"></span>Tap to tear and board</span>
+  </span>
+</button>
+<main>
+  <section class="hello"><div class="in rise">
+    <h1>Dev &amp; Tara</h1>
+    <p>We are taking off into married life. Pack light, bring sandals and come with us to Goa.</p>
+  </div></section>
+  <section class="board"><div class="in rise">
+    <h2>Your itinerary</h2>
+    <dl>
+      <div><dt>25 Dec, 7 PM</dt><dd>Welcome dinner by the pool</dd></div>
+      <div><dt>26 Dec, 4 PM</dt><dd>The wedding, on the sand</dd></div>
+      <div><dt>26 Dec, 7 PM</dt><dd>Dancing until the tide comes in</dd></div>
+      <div><dt>27 Dec, 10 AM</dt><dd>A slow breakfast and goodbyes</dd></div>
+    </dl>
+  </div></section>
+  <section class="land"><div class="in rise">
+    <h2>Landing at Palolem Beach, Goa</h2>
+    <div class="count"></div>
+    <a class="go" href="https://www.google.com/maps/search/Palolem+Beach" target="_blank" rel="noopener">Get directions</a>
+  </div></section>
+</main>
+</body>
+</html>

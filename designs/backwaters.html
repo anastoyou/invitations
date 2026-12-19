@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-design="Backwater sunset" data-date="2027-09-12T17:00:00+05:30" data-opening="3300">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Backwater sunset, a sample invitation</title>
+<meta name="description" content="A sample wedding invitation design. Tap the cover to open it.">
+<meta name="theme-color" content="#6d2350">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hind:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { font-family: Hind, sans-serif; background: #0d2b3c; color: #fbe6cf; }
+  h1, h2, .names, b { font-family: Gloock, serif; font-weight: 400; }
+  .gate { background: #0d2b3c; color: #fff; }
+  /* on wide screens, fit the scene by height and let the sky and water run out to the sides */
+  @media (min-aspect-ratio: 1/2) { .gate > svg { left: 50%; width: 50svh; margin-left: -25svh; overflow: visible; } }
+  @media (min-aspect-ratio: 2/1) { .gate > svg { top: calc(50svh - 25vw); width: 25vw; height: 50vw; margin-left: -12.5vw; } }
+  .night { opacity: 0; transition: opacity 2.2s 0.5s; }
+  .sun { transition: transform 2.4s ease-in; }
+  .boat { transition: transform 2.8s cubic-bezier(0.6, 0, 0.8, 0.6); }
+  .bob { animation: bob 3.5s ease-in-out infinite alternate; }
+  @keyframes bob { to { transform: translateY(5px); } }
+  .names { position: absolute; inset: 9% 16px auto; font-size: clamp(3.2rem, 15vw, 5.5rem); line-height: 1; }
+  .tap { position: absolute; inset: auto 0 6%; font-size: 1.25rem; font-weight: 600; }
+  .opening .sun { transform: translateY(190px); }
+  .opening .boat { transform: translateX(900px); }
+  .opening .night { opacity: 1; }
+  .opening .gate { animation: gone 0.7s 2.6s both; }
+
+  .hello { padding-top: 110px; background: radial-gradient(circle at 20% 18%, #fff 1.5px, transparent 2px) 0 0/130px 110px, radial-gradient(circle at 70% 60%, #ffffffa0 1px, transparent 1.5px) 0 0/90px 140px; }
+  .hello h1 { font-size: clamp(3.4rem, 16vw, 6.5rem); margin-bottom: 20px; }
+  .water { background: #f0683f; color: #2b0d12; border-radius: 50% 50% 0 0 / 60px 60px 0 0; }
+  .water h2 { font-size: clamp(2.5rem, 11vw, 4rem); margin-bottom: 10px; }
+  .count { margin-top: 34px; }
+  .shore { background: #ffd9a0; color: #2b0d12; }
+  .shore h2 { font-size: clamp(2.2rem, 9vw, 3.2rem); margin-bottom: 14px; }
+  .shore .go { margin-top: 26px; border-radius: 99px; background: #0d2b3c; color: #fff; }
+</style>
+<script src="base.js"></script>
+</head>
+<body>
+<button class="gate" aria-label="Kiran and Diya. Tap to set sail">
+  <svg viewBox="0 0 390 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="s" x2="0" y2="1"><stop stop-color="#6d2350"/><stop offset=".55" stop-color="#f0683f"/><stop offset="1" stop-color="#ffc66b"/></linearGradient>
+      <linearGradient id="w" x2="0" y2="1"><stop stop-color="#f08a4c"/><stop offset=".4" stop-color="#8c3a55"/><stop offset="1" stop-color="#1d2540"/></linearGradient>
+      <g id="palm"><path d="M-4 0C0-60 6-110 22-160l7 2C16-108 10-60 8 0z"/><path d="M25-160c-30-26-62-18-78 12 26-14 50-16 78-12zM25-160c-18-38-46-44-70-32 28 2 48 12 70 32zM25-160c2-38 26-54 52-46-24 8-40 22-52 46zM25-160c28-22 58-14 70 16-22-14-44-18-70-16zM25-160c-20 12-34 34-32 62 8-24 18-42 32-62zM25-160c20 10 34 32 32 58-8-24-18-40-32-58z"/></g>
+    </defs>
+    <rect x="-600" width="1600" height="480" fill="url(#s)"/>
+    <circle class="sun" cx="195" cy="390" r="74" fill="#ffe9a8"/>
+    <path d="M-600 462q100-34 200-8t220-12 200 12 190-18 200 14 190-14 400 10v50H-600z" fill="#5a2047"/>
+    <rect x="-600" y="478" width="1600" height="400" fill="url(#w)"/>
+    <path d="M140 496h110M162 516h66M150 538h92M176 560h40" stroke="#ffe0a0" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+    <g class="night"><rect x="-600" width="1600" height="900" fill="#0d2b3c" opacity=".88"/><g fill="#fff"><circle cx="60" cy="90" r="2"/><circle cx="120" cy="240" r="1.5"/><circle cx="310" cy="70" r="2"/><circle cx="345" cy="260" r="2"/><circle cx="210" cy="300" r="1.5"/></g></g>
+    <g class="boat"><g class="bob">
+      <path d="M52 566q140 40 292-14-22 62-70 64H120q-44-2-68-50z" fill="#1f0f1c"/>
+      <path d="M104 574q0-82 92-84 100 0 104 76-90 20-196 8z" fill="#b5713a"/>
+      <path d="M112 540q80-12 182 0M128 516q70-12 152 0" stroke="#7c4420" stroke-width="3" fill="none"/>
+      <path d="M140 572v-18a12 12 0 0 1 24 0v19zM186 574v-20a12 12 0 0 1 24 0v20zM232 573v-19a12 12 0 0 1 24 0v16z" fill="#ffe39a"/>
+    </g></g>
+    <g fill="#1b0c1e"><use href="#palm" transform="translate(6 700) scale(1.5)"/><use href="#palm" transform="translate(392 690) scale(-1.25 1.25)"/><path d="M-600 690q300-20 660-4 70 10 100 100H-600zM1000 680q-400-20-640 4-60 20-80 100h720z"/></g>
+  </svg>
+  <span class="names">Kiran &amp; Diya</span><span class="tap">Tap to set sail</span>
+</button>
+<main>
+  <section class="hello"><div class="in rise">
+    <h1>Kiran &amp; Diya</h1>
+    <p>Come and watch the sun go down with us, on the evening we say yes.</p>
+  </div></section>
+  <section class="water"><div class="in rise">
+    <h2>Sunday, 12 September 2027</h2>
+    <p>The boats leave the jetty at 5 in the evening.</p>
+    <div class="count"></div>
+  </div></section>
+  <section class="shore"><div class="in rise">
+    <h2>Punnamada Jetty, Alappuzha</h2>
+    <p>Dinner is on the water: karimeen, appam and payasam. We will bring everyone back to shore by 10.</p>
+    <a class="go" href="https://www.google.com/maps/search/Punnamada+Alappuzha" target="_blank" rel="noopener">Get directions</a>
+  </div></section>
+</main>
+</body>
+</html>

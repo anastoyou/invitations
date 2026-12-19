@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-design="Light the lamp" data-date="2027-04-25T10:30:00+05:30" data-opening="3000">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Light the lamp, a sample invitation</title>
+<meta name="description" content="A sample wedding invitation design. Tap the cover to open it.">
+<meta name="theme-color" content="#1d0f14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { font-family: Mukta, sans-serif; background: #f3b52f; color: #3a1410; }
+  h1, h2, .names { font-family: "Yatra One", serif; font-weight: 400; }
+  .gate { background: #1d0f14; color: #ffe2a0; }
+  .glow { position: absolute; left: 50%; top: 46%; width: 60vmax; height: 60vmax; margin: -30vmax; border-radius: 50%; background: radial-gradient(#ffb63a, #d0641c66 35%, transparent 68%); opacity: 0.55; transition: transform 2s 0.9s ease-in, opacity 1.4s 0.9s; }
+  .names { position: absolute; inset: 9% 16px auto; font-size: clamp(2.6rem, 12vw, 4.6rem); line-height: 1.05; }
+  .tap { position: absolute; inset: auto 0 7%; font-size: 1.25rem; }
+  .f { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transition: opacity 0.3s; animation: flick 1.3s ease-in-out infinite alternate; }
+  .f.one, .opening .f { opacity: 1; }
+  .opening .f:nth-of-type(2) { transition-delay: 0.25s; }
+  .opening .f:nth-of-type(3) { transition-delay: 0.45s; }
+  .opening .f:nth-of-type(4) { transition-delay: 0.65s; }
+  .opening .f:nth-of-type(5) { transition-delay: 0.85s; }
+  .opening .glow { transform: scale(5); opacity: 1; }
+  .opening .gate { animation: gone 0.7s 2.3s both; }
+  @keyframes flick { from { transform: scale(1) rotate(-2deg); } to { transform: scale(0.94, 1.1) rotate(3deg); } }
+
+  .hello h1 { font-size: clamp(3.2rem, 15vw, 6rem); margin: 18px 0; }
+  .day { background: #8c1d18; color: #ffe9bd; }
+  .day h2 { font-size: clamp(2.4rem, 11vw, 4rem); margin-bottom: 32px; }
+  .rites { list-style: none; padding: 0; margin-bottom: 40px; text-align: left; }
+  .rites li { display: grid; grid-template-columns: 6.2em 1fr; padding: 16px 0; border-bottom: 2px solid #3a141044; }
+  .rites b { font-size: 1.25rem; line-height: 1.35; }
+  .go { margin-top: 28px; background: #3a1410; color: #ffe2a0; }
+</style>
+<script src="base.js"></script>
+</head>
+<body>
+<button class="gate" aria-label="Arjun and Meera. Tap to light the lamp">
+  <span class="glow"></span>
+  <svg viewBox="0 0 390 780" aria-hidden="true">
+    <defs><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="95" x2="295"><stop stop-color="#7a4612"/><stop offset=".4" stop-color="#ffd876"/><stop offset=".65" stop-color="#c98a2b"/><stop offset="1" stop-color="#5f330c"/></linearGradient></defs>
+    <g fill="url(#b)">
+      <path d="M195 262c9 15 13 24 8 38h-16c-5-14-1-23 8-38z"/><circle cx="195" cy="308" r="12"/><rect x="188" y="316" width="14" height="60"/>
+      <path d="M95 366c30 14 170 14 200 0-6 34-48 48-100 48S101 400 95 366z"/>
+      <rect x="186" y="412" width="18" height="150"/><ellipse cx="195" cy="440" rx="20" ry="10"/><ellipse cx="195" cy="486" rx="26" ry="13"/><ellipse cx="195" cy="532" rx="20" ry="10"/>
+      <path d="M182 556h26c4 36 30 52 72 62v16H110v-16c42-10 68-26 72-62z"/>
+    </g>
+    <g fill="#fff0b0" stroke="#ff9a1f" stroke-width="4">
+      <path class="f one" d="M195 322c15 22 15 38 0 48-15-10-15-26 0-48z"/>
+      <path class="f" d="M102 322c14 20 14 36 0 46-14-10-14-26 0-46z"/>
+      <path class="f" d="M288 322c14 20 14 36 0 46-14-10-14-26 0-46z"/>
+      <path class="f" d="M148 328c14 20 14 36 0 46-14-10-14-26 0-46z"/>
+      <path class="f" d="M242 328c14 20 14 36 0 46-14-10-14-26 0-46z"/>
+    </g>
+  </svg>
+  <span class="names">Arjun &amp; Meera</span><span class="tap">Tap to light the lamp</span>
+</button>
+<main>
+  <section class="hello"><div class="in rise">
+    <p>With the blessings of our elders</p>
+    <h1>Arjun &amp; Meera</h1>
+    <p>are getting married, and the house will not feel full without you.</p>
+  </div></section>
+  <section class="day"><div class="in rise"><h2>Sunday, 25 April 2027</h2><div class="count"></div></div></section>
+  <section><div class="in rise">
+    <ul class="rites">
+      <li><b>9:30 AM</b><span>Welcoming the groom at the gate</span></li>
+      <li><b>10:30 AM</b><span>Thalikettu in the main hall</span></li>
+      <li><b>12 noon</b><span>Sadya on the banana leaf</span></li>
+    </ul>
+    <h2>Sree Krishna Hall, Thrissur</h2>
+    <a class="go" href="https://www.google.com/maps/search/Thrissur" target="_blank" rel="noopener">Get directions</a>
+  </div></section>
+</main>
+</body>
+</html>

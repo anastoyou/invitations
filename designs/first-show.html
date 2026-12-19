@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-design="First day, first show" data-date="2027-07-10T18:30:00+05:30" data-opening="3400">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First day, first show, a sample invitation</title>
+<meta name="description" content="A sample wedding invitation design. Tap the cover to open it.">
+<meta name="theme-color" content="#b9d8c8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Work+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+  @property --a { syntax: "<angle>"; inherits: false; initial-value: 70deg; }
+  body { font-family: "Work Sans", sans-serif; background: #ff5c8a; color: #1c0b24; }
+  h1, h2, .names, .n { font-family: "Bowlby One", sans-serif; font-weight: 400; text-transform: uppercase; }
+  .gate { background: #b9d8c8; color: #1c0b24; }
+  .fill { background: linear-gradient(#1c0b24, #1c0b24) 50% 0/3px 100% no-repeat, linear-gradient(#1c0b24, #1c0b24) 0 50%/100% 3px no-repeat; }
+  .sweep { position: absolute; inset: 0; background: conic-gradient(#1c0b2440 var(--a), transparent 0); }
+  .reel { position: absolute; inset: 0; margin: auto; width: min(74vw, 46svh); aspect-ratio: 1; border-radius: 50%; border: 5px solid; outline: 5px solid; outline-offset: 12px; background: #d6ebdf; display: grid; place-items: center; }
+  .n { grid-area: 1/1; font-size: min(44vw, 28svh); line-height: 1; }
+  .n + .n { opacity: 0; }
+  .names { position: absolute; inset: 5% 12px auto; font-size: clamp(2.5rem, 12vw, 4.5rem); line-height: 1.1; }
+  .names span, .tap span { padding: 2px 12px; background: #ff5c8a; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .tap { position: absolute; inset: auto 0 6%; font-weight: 700; font-size: 1.2rem; }
+  .tap span { padding: 8px 18px; }
+  .opening .sweep { animation: sweep 1s linear 3; }
+  @keyframes sweep { from { --a: 0deg; } to { --a: 360deg; } }
+  .opening .n { opacity: 0; animation: show 1s steps(1); }
+  .opening .n:nth-child(2) { animation-delay: 1s; }
+  .opening .n:nth-child(3) { animation-delay: 2s; }
+  @keyframes show { from { opacity: 1; } to { opacity: 0; } }
+  .opening .gate { animation: gone 0.4s 3s both; }
+
+  .hello h1 { font-size: clamp(3.4rem, 17vw, 8.5rem); line-height: 0.95; margin: 26px 0; transform: rotate(-5deg); color: #fff3c9; text-shadow: 5px 5px 0 #1c0b24; }
+  .day { background: #1c0b24; color: #fff3c9; }
+  .day h2 { font-size: clamp(2rem, 9vw, 3.6rem); margin-bottom: 30px; }
+  .cast { background: #b9d8c8; }
+  .cast dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 9px 0; text-align: left; }
+  .cast dt { text-align: right; }
+  .cast dd { margin: 0; font-weight: 700; }
+  .cast h2 { font-size: 1.7rem; margin: 40px 0 20px; }
+  .cast .go { background: #1c0b24; color: #fff; }
+</style>
+<script src="base.js"></script>
+</head>
+<body>
+<button class="gate" aria-label="Rahul and Nisha. Tap to start the show">
+  <span class="fill"></span><span class="sweep"></span>
+  <span class="reel"><span class="n">3</span><span class="n">2</span><span class="n">1</span></span>
+  <span class="names"><span>Rahul &amp; Nisha</span></span><span class="tap"><span>Tap to start the show</span></span>
+</button>
+<main>
+  <section class="hello"><div class="in rise">
+    <p><b>Two families present</b></p>
+    <h1>Rahul &amp; Nisha</h1>
+    <p>A love story six years in the making, with songs, a little drama and a very happy ending.</p>
+  </div></section>
+  <section class="day"><div class="in rise"><h2>In theatres 10 July 2027</h2><div class="count"></div></div></section>
+  <section class="cast"><div class="in rise">
+    <dl>
+      <div><dt>Hero</dt><dd>Rahul</dd></div>
+      <div><dt>Heroine</dt><dd>Nisha</dd></div>
+      <div><dt>Produced by</dt><dd>Our parents</dd></div>
+      <div><dt>Comedy track</dt><dd>The cousins</dd></div>
+      <div><dt>Special appearance</dt><dd>You</dd></div>
+    </dl>
+    <h2>Saturday, 6:30 PM, Lake View Hall, Kochi</h2>
+    <a class="go" href="https://www.google.com/maps/search/Kochi" target="_blank" rel="noopener">Get directions</a>
+  </div></section>
+</main>
+</body>
+</html>
